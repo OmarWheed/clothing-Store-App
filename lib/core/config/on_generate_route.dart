@@ -5,11 +5,12 @@ import 'package:clothing_store/feature/auth/presentation/view/send_email_view.da
 import 'package:clothing_store/feature/auth/presentation/view/sign_up_view.dart';
 import 'package:clothing_store/feature/auth/presentation/view/tell_us_about_youself.dart';
 import 'package:clothing_store/feature/auth/presentation/viewmodel/auth_view_model.dart';
-import 'package:clothing_store/feature/auth/presentation/widget/create_account_view.dart';
 import 'package:clothing_store/feature/auth/presentation/widget/forget_password_view.dart';
 import 'package:clothing_store/feature/auth/presentation/widget/sign_in_email_view.dart';
 import 'package:clothing_store/feature/auth/presentation/widget/sign_in_password_view.dart';
-import 'package:clothing_store/feature/home/presentation/view/home_view.dart';
+import 'package:clothing_store/feature/home/presentation/view/all_categories_view.dart';
+import 'package:clothing_store/feature/home/presentation/view/app_section.dart';
+import 'package:clothing_store/feature/home/presentation/view/category_grid_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -18,10 +19,12 @@ abstract class Routes {
   static const String signupView = "SIGN-UP-VIEW";
   static const String sendEmailView = "SEND-EMAIL-VIEW";
   static const String aboutYouView = "ABOUT-YOURSELF-VIEW";
-  static const String homeView = "HOME-VIEW";
+  static const String appSection = "APP-SECTION";
   static const String signInEmailView = "SIGN-IN-EMAIL-VIEW";
   static const String signInPasswordView = "SIGN-IN-PASSWORD-VIEW";
   static const String forgetPasswordView = "FORGET-PASSWORD-VIEW";
+  static const String allCategoriesView = "ALL-CATEGORIES-VIEW";
+  static const String specifiCategoryView = "SPECIFI-CATEGORY-VIEW";
 }
 
 Route onGenerateRoute(RouteSettings routes) {
@@ -53,6 +56,8 @@ Route onGenerateRoute(RouteSettings routes) {
 
     case Routes.signInEmailView:
       return MaterialPageRoute(builder: (context) => SignInEmailView());
+    case Routes.specifiCategoryView:
+      return MaterialPageRoute(builder: (context) => CategoryGridView());
 
     case Routes.forgetPasswordView:
       return MaterialPageRoute(
@@ -65,8 +70,10 @@ Route onGenerateRoute(RouteSettings routes) {
         builder: (context) => SignInPasswordView(),
         settings: routes,
       );
-    case Routes.homeView:
-      return MaterialPageRoute(builder: (context) => HomeView());
+    case Routes.appSection:
+      return MaterialPageRoute(builder: (context) => AppSection());
+    case Routes.allCategoriesView:
+      return MaterialPageRoute(builder: (context) => AllCategoriesView());
     default:
       return _unKnownPage();
   }

@@ -32,7 +32,7 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(),
+      appBar: GoBackAppBar(),
       body: Form(
         key: _formKey,
         child: Padding(

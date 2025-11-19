@@ -23,7 +23,7 @@ class AboutYouView extends StatelessWidget {
         Toast.showLoading(context: context, isLoading: state.isLoading);
         if (state.isSuccess) {
           Toast.showToast(context: context, msg: "Success");
-          Navigator.of(context).pushReplacementNamed(Routes.homeView);
+          Navigator.of(context).pushReplacementNamed(Routes.appSection);
         } else if (state.isFailure) {
           Toast.showToast(context: context, msg: "${state.errorMessage}");
         }

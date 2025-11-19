@@ -7,7 +7,7 @@ class SignUpView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBarWidget(),
+      appBar: GoBackAppBar(),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 23),
         child: CreateAccountView(),

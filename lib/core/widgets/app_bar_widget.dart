@@ -3,8 +3,8 @@ import 'package:clothing_store/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
-  const AppBarWidget({super.key});
+class GoBackAppBar extends StatelessWidget implements PreferredSizeWidget {
+  const GoBackAppBar({super.key});
 
   @override
   Widget build(BuildContext context) {
