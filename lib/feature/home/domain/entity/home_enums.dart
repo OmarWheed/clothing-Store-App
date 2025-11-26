@@ -1,0 +1,1 @@
+enum Audience { man, woman, kids }

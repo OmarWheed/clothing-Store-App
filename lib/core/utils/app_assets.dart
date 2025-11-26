@@ -16,6 +16,9 @@ abstract class AppSVG {
   static const String removeSvg = '$_baseUrlPath/remove.svg';
   static const String rightArrowSvg = '$_baseUrlPath/right_arrow.svg';
   static const String searchSvg = '$_baseUrlPath/search.svg';
+  static const String homeSvg = '$_baseUrlPath/home.svg';
+  static const String profileSvg = '$_baseUrlPath/profile.svg';
+  static const String bagSvg = '$_baseUrlPath/bag.svg';
 }
 
 abstract class AppPNG {
@@ -30,4 +33,7 @@ abstract class AppPNG {
   static const String paymentPng = '$_baseUrlPath/payment.png';
   static const String searchPng = '$_baseUrlPath/search.png';
   static const String sendEmailPng = '$_baseUrlPath/send_email.png';
+  static const String userProfilePng = '$_baseUrlPath/user_profile.png';
+  static const String hodiesPng = '$_baseUrlPath/hodies.png';
+  static const String rectanglePng = '$_baseUrlPath/rectangle.png';
 }

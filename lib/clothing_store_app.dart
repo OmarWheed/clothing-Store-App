@@ -13,7 +13,7 @@ class ClothingStoreApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       initialRoute: FirebaseAuth.instance.currentUser?.uid == null
           ? Routes.signInView
-          : Routes.homeView,
+          : Routes.appSection,
       onGenerateRoute: onGenerateRoute,
     );
   }

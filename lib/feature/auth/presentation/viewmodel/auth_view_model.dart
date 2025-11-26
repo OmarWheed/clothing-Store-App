@@ -26,7 +26,6 @@ class AuthViewModel extends Cubit<AuthViewModelState> {
   ) : super(AuthViewModelState());
 
   void resetPassword(String email) async {
- 
     emit(state.copyWith(status: AuthStates.loading));
 
     var res = await _resetPasswordUseCase.resetPassword(email);

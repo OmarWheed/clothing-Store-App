@@ -45,7 +45,7 @@ class _SignInEmailViewState extends State<SignInEmailView> {
         Toast.showLoading(context: context, isLoading: state.isLoading);
         if (state.isSuccess) {
           Toast.showToast(context: context, msg: "Success");
-          Navigator.of(context).pushReplacementNamed(Routes.homeView);
+          Navigator.of(context).pushReplacementNamed(Routes.appSection);
         } else if (state.isFailure) {
           Toast.showToast(context: context, msg: "${state.errorMessage}");
         }
@@ -78,9 +78,7 @@ class _SignInEmailViewState extends State<SignInEmailView> {
                   fText: "Don't have an Account ?",
                   sText: "Create One",
                   onPressed: () {
-                    Navigator.of(
-                      context,
-                    ).pushNamed(Routes.signupView);
+                    Navigator.of(context).pushNamed(Routes.signupView);
                   },
                 ),
                 SizedBox(height: 71),

@@ -26,6 +26,18 @@ import '../../feature/auth/domain/usecase/sign_in_with_google_usecase.dart'
 import '../../feature/auth/domain/usecase/sing_up_usecase.dart' as _i252;
 import '../../feature/auth/presentation/viewmodel/auth_view_model.dart'
     as _i355;
+import '../../feature/home/data/datasourse/category_remote_ds.dart' as _i966;
+import '../../feature/home/data/datasourse/firebase_category_remote_ds.dart'
+    as _i158;
+import '../../feature/home/data/repo/categories_repo_impl.dart' as _i249;
+import '../../feature/home/domain/repos/categories_repo.dart' as _i867;
+import '../../feature/home/domain/usecase/get_all_categories.dart' as _i461;
+import '../../feature/home/domain/usecase/get_best_selling_category_usecase.dart'
+    as _i694;
+import '../../feature/home/domain/usecase/get_new_in_category_uscase.dart'
+    as _i163;
+import '../../feature/home/presentation/view_model/favourte_vm.dart' as _i788;
+import '../../feature/home/presentation/view_model/home_vm.dart' as _i40;
 import '../service/auth_service.dart' as _i850;
 import '../service/db_service.dart' as _i467;
 import '../service/firebase_auth.dart' as _i791;
@@ -38,18 +50,41 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    gh.factory<_i788.FavourteVM>(() => _i788.FavourteVM());
     gh.lazySingleton<_i467.DbService<dynamic>>(
       () => _i1067.FirebaseStoreService(),
     );
     gh.lazySingleton<_i850.AuthService>(() => _i791.FirebaseAuthService());
+    gh.lazySingleton<_i966.CategoryRemoteDataSource>(
+      () => _i158.FirebaseCategoryRemoteDs(gh<_i467.DbService<dynamic>>()),
+    );
     gh.lazySingleton<_i692.RemoteDataSourse>(
       () => _i908.FirebaseDataSourseImpl(
         gh<_i850.AuthService>(),
         gh<_i467.DbService<dynamic>>(),
       ),
     );
+    gh.lazySingleton<_i867.CategoriesRepo>(
+      () => _i249.CategoriesRepoImpl(gh<_i966.CategoryRemoteDataSource>()),
+    );
     gh.lazySingleton<_i534.AuthRepo>(
       () => _i267.AuthRepoImpl(gh<_i692.RemoteDataSourse>()),
+    );
+    gh.lazySingleton<_i461.GetAllCategories>(
+      () => _i461.GetAllCategories(gh<_i867.CategoriesRepo>()),
+    );
+    gh.lazySingleton<_i694.GetBestSellingCategoryUsecase>(
+      () => _i694.GetBestSellingCategoryUsecase(gh<_i867.CategoriesRepo>()),
+    );
+    gh.lazySingleton<_i163.GetNewInCategoryUsecase>(
+      () => _i163.GetNewInCategoryUsecase(gh<_i867.CategoriesRepo>()),
+    );
+    gh.factory<_i40.HomeVm>(
+      () => _i40.HomeVm(
+        gh<_i461.GetAllCategories>(),
+        gh<_i694.GetBestSellingCategoryUsecase>(),
+        gh<_i163.GetNewInCategoryUsecase>(),
+      ),
     );
     gh.lazySingleton<_i564.ResetPasswordUseCase>(
       () => _i564.ResetPasswordUseCase(gh<_i534.AuthRepo>()),

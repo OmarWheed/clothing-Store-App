@@ -4,6 +4,8 @@ import 'package:clothing_store/core/error/result.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:injectable/injectable.dart';
 
+typedef FetchedData = Result<QuerySnapshot<Map<String, dynamic>>?>;
+
 @LazySingleton(as: DbService)
 class FirebaseStoreService implements DbService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
@@ -18,8 +20,14 @@ class FirebaseStoreService implements DbService {
   }
 
   @override
-  Future getDataById(String id) {
-    throw UnimplementedError();
+  Future<FetchedData> getDataById(String path) async {
+    try {
+      var result = await _firestore.collection(path).get();
+
+      return Success(result);
+    } on Exception catch (e) {
+      return Failure(FirebaseErrorHandler.handleError(e));
+    }
   }
 
   @override
