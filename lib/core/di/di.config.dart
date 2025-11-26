@@ -32,6 +32,11 @@ import '../../feature/home/data/datasourse/firebase_category_remote_ds.dart'
 import '../../feature/home/data/repo/categories_repo_impl.dart' as _i249;
 import '../../feature/home/domain/repos/categories_repo.dart' as _i867;
 import '../../feature/home/domain/usecase/get_all_categories.dart' as _i461;
+import '../../feature/home/domain/usecase/get_best_selling_category_usecase.dart'
+    as _i694;
+import '../../feature/home/domain/usecase/get_new_in_category_uscase.dart'
+    as _i163;
+import '../../feature/home/presentation/view_model/favourte_vm.dart' as _i788;
 import '../../feature/home/presentation/view_model/home_vm.dart' as _i40;
 import '../service/auth_service.dart' as _i850;
 import '../service/db_service.dart' as _i467;
@@ -45,6 +50,7 @@ extension GetItInjectableX on _i174.GetIt {
     _i526.EnvironmentFilter? environmentFilter,
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
+    gh.factory<_i788.FavourteVM>(() => _i788.FavourteVM());
     gh.lazySingleton<_i467.DbService<dynamic>>(
       () => _i1067.FirebaseStoreService(),
     );
@@ -66,6 +72,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i461.GetAllCategories>(
       () => _i461.GetAllCategories(gh<_i867.CategoriesRepo>()),
+    );
+    gh.lazySingleton<_i694.GetBestSellingCategoryUsecase>(
+      () => _i694.GetBestSellingCategoryUsecase(gh<_i867.CategoriesRepo>()),
+    );
+    gh.lazySingleton<_i163.GetNewInCategoryUsecase>(
+      () => _i163.GetNewInCategoryUsecase(gh<_i867.CategoriesRepo>()),
+    );
+    gh.factory<_i40.HomeVm>(
+      () => _i40.HomeVm(
+        gh<_i461.GetAllCategories>(),
+        gh<_i694.GetBestSellingCategoryUsecase>(),
+        gh<_i163.GetNewInCategoryUsecase>(),
+      ),
     );
     gh.lazySingleton<_i564.ResetPasswordUseCase>(
       () => _i564.ResetPasswordUseCase(gh<_i534.AuthRepo>()),
@@ -91,7 +110,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i564.ResetPasswordUseCase>(),
       ),
     );
-    gh.factory<_i40.HomeVm>(() => _i40.HomeVm(gh<_i461.GetAllCategories>()));
     return this;
   }
 }

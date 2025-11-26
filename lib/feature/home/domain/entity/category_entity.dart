@@ -12,7 +12,7 @@ class ProductEntity {
   String? id;
   String? title;
   double? price;
-  double? discount;
+  num? discount;
   String? image;
   bool? bestSelling;
   bool? outOfStock;

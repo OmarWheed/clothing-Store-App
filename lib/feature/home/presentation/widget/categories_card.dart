@@ -1,12 +1,12 @@
-
 import 'package:clothing_store/core/utils/app_assets.dart';
 import 'package:clothing_store/core/utils/app_colors.dart';
 import 'package:clothing_store/core/utils/app_extension.dart';
+import 'package:clothing_store/feature/home/domain/entity/category_entity.dart';
 import 'package:flutter/material.dart';
 
-
 class CategoryCard extends StatelessWidget {
-  const CategoryCard({super.key});
+  const CategoryCard({super.key, required this.category});
+  final CategoryEntity category;
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +23,7 @@ class CategoryCard extends StatelessWidget {
               height: 40,
               child: ClipRRect(child: Image.asset(AppPNG.hodiesPng)),
             ),
-            Text("Hoodies", style: theme.regular16),
+            Text(category.name ?? "UnKnown", style: theme.regular16),
           ],
         ),
       ),

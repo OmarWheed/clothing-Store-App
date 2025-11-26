@@ -1,4 +1,4 @@
-
+import 'package:clothing_store/core/config/on_generate_route.dart';
 import 'package:clothing_store/core/utils/app_assets.dart';
 import 'package:clothing_store/core/utils/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -14,15 +14,18 @@ class CustomAppBarWidget extends StatelessWidget {
       children: [
         CircleAvatar(child: Image.asset(AppPNG.userProfilePng)),
         _buildGenderChoose(),
-        _buildBagSection(),
+        _buildBagSection(context),
       ],
     );
   }
 
-  Widget _buildBagSection() {
-    return CircleAvatar(
-      backgroundColor: AppColor.primaryColor,
-      child: SvgPicture.asset(AppSVG.bagSvg),
+  Widget _buildBagSection(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.of(context).pushNamed(Routes.cartView),
+      child: CircleAvatar(
+        backgroundColor: AppColor.primaryColor,
+        child: SvgPicture.asset(AppSVG.bagSvg),
+      ),
     );
   }
 

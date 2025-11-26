@@ -21,6 +21,7 @@ class HomeView extends StatelessWidget {
         TopSellingListView(),
         _buildNewInCategories(context),
         NewInListView(),
+        _buildFreeSpace()
       ],
     );
   }
@@ -57,11 +58,14 @@ class HomeView extends StatelessWidget {
         SeeAllTypes(
           title: "TopSelling",
           onPressed: () =>
-              Navigator.of(context).pushNamed(Routes.allCategoriesView),
+              Navigator.of(context).pushNamed(Routes.allCategoriesView,),
         ),
         SizedBox(height: 24),
       ],
     ),
+  );
+  Widget _buildFreeSpace() => SliverToBoxAdapter(
+    child: SizedBox(height: 24),
   );
   Widget _buildSearchField() => SliverToBoxAdapter(
     child: Column(

@@ -46,6 +46,7 @@ dependencies:
   flutter_facebook_auth: ^7.1.2
   cloud_firestore: ^6.1.0
   mockito: ^5.5.1
+  skeletonizer: ^2.1.0+1
   
 
 

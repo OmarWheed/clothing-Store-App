@@ -1,10 +1,12 @@
 import 'package:clothing_store/core/utils/app_assets.dart' show AppPNG;
 import 'package:clothing_store/core/utils/app_colors.dart';
 import 'package:clothing_store/core/utils/app_extension.dart';
+import 'package:clothing_store/feature/home/domain/entity/category_entity.dart';
 import 'package:flutter/material.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key});
+  const ProductCard({super.key, required this.product});
+  final ProductEntity product;
 
   @override
   Widget build(BuildContext context) {
@@ -31,11 +33,11 @@ class ProductCard extends StatelessWidget {
 
                   children: [
                     Text(
-                      "Men's Harrington Jacket",
+                      "${product.title}",
                       overflow: TextOverflow.ellipsis,
-                      style:theme.bold16,
+                      style: theme.bold16,
                     ),
-                    Text('\$148.00', style: theme.medium16),
+                    Text('\$ ${product.price}', style: theme.medium16),
                   ],
                 ),
               ),
